@@ -13,7 +13,8 @@ const Contact = () => {
 
     const [errors, setErrors] = useState({});
     const [isSubmitting, setIsSubmitting] = useState(false);
-    const [isSubmitted, setIsSubmitted] = useState(false);
+    // status: null | { type: 'success' | 'info' | 'error', text: string }
+    const [status, setStatus] = useState(null);
 
     const validate = () => {
         const errs = {};
@@ -49,101 +50,103 @@ const Contact = () => {
         }
 
         setIsSubmitting(true);
+        setStatus(null);
 
         const serviceID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
         const templateID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
         const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
-        try {
-            if (serviceID && templateID && publicKey) {
-                await emailjs.sendForm(serviceID, templateID, formRef.current, publicKey);
-            } else {
-                // Direct Mailto fallback
-                const mailtoUrl = `mailto:${personalInfo.email}?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`)}`;
-                window.open(mailtoUrl, '_blank');
-            }
+        const mailtoUrl = `mailto:${personalInfo.email}?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(`Name: ${formData.name}
+Email: ${formData.email}
 
+Message:
+${formData.message}`)}`;
+
+        if (!(serviceID && templateID && publicKey)) {
+            // No email service configured: hand off to the visitor's email app
+            window.location.href = mailtoUrl;
             setIsSubmitting(false);
-            setIsSubmitted(true);
+            setStatus({ type: 'info', text: `Your email app should open with this message. If it doesn't, email me at ${personalInfo.email}.` });
+            return;
+        }
+
+        try {
+            await emailjs.sendForm(serviceID, templateID, formRef.current, publicKey);
+            setStatus({ type: 'success', text: "Message sent. Thank you for reaching out, I'll reply soon!" });
             setFormData({ name: '', email: '', subject: '', message: '' });
-            setTimeout(() => setIsSubmitted(false), 6000);
         } catch (error) {
             console.error('Email send error:', error);
-            const mailtoUrl = `mailto:${personalInfo.email}?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`)}`;
-            window.open(mailtoUrl, '_blank');
-            
+            setStatus({ type: 'error', text: `Sorry, the message couldn't be sent. Please email me directly at ${personalInfo.email}.` });
+        } finally {
             setIsSubmitting(false);
-            setIsSubmitted(true);
-            setFormData({ name: '', email: '', subject: '', message: '' });
-            setTimeout(() => setIsSubmitted(false), 6000);
         }
     };
 
     return (
         <section
             id="contact"
-            className="py-20 bg-[#291C0E] dark:bg-[#100E0C] text-[#F7F3ED] dark:text-[#F5EFE8] border-t border-[#4F3028] dark:border-[#40352E] transition-colors duration-300"
+            className="py-20 bg-[#291C0E] dark:bg-[#080605] text-[#F7F3ED] dark:text-[#F7EDE2] border-t border-[#4F3028] dark:border-[#3A2A20] transition-colors duration-300"
         >
             <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
                 
                 {/* Section Header */}
-                <div className="max-w-2xl mb-12">
+                <div data-reveal className="max-w-2xl mb-12">
                     <p className="section-subtitle !text-[#D8CEC2] dark:!text-[#C8BBB0] mb-1">
                         Get In Touch
                     </p>
-                    <h2 className="section-title !text-[#F7F3ED] dark:!text-[#F5EFE8]">
-                        Let's Connect
+                    <h2 className="section-title !text-[#F7F3ED] dark:!text-[#F7EDE2]">
+                        Let's <span className="text-ember [--accent:#E0B399] [--accent-2:#F7DCC6] dark:[--accent:#FF7A45] dark:[--accent-2:#FFB86B]">Connect</span>
                     </h2>
                     <p className="mt-2 text-base text-[#D8CEC2] dark:text-[#C8BBB0]">
                         I'm always open to discussing software development, internship opportunities, projects, and new opportunities.
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <div data-reveal className="grid grid-cols-1 lg:grid-cols-12 gap-10">
                     
                     {/* Left: Contact Info */}
                     <div className="lg:col-span-5 space-y-6">
-                        <div className="bg-[#1F150B] dark:bg-[#171412] border border-[#4F3028] dark:border-[#40352E] rounded-xl p-6 sm:p-8 space-y-6 shadow-subtle">
-                            <h3 className="text-lg font-bold text-[#F7F3ED] dark:text-[#F5EFE8]">
+                        <div className="bg-[#1F150B] dark:bg-[#0C0907] border border-[#4F3028] dark:border-[#3A2A20] rounded-xl p-6 sm:p-8 space-y-6 shadow-subtle">
+                            <h3 className="text-lg font-bold text-[#F7F3ED] dark:text-[#F7EDE2]">
                                 Contact Details
                             </h3>
 
                             <div className="space-y-5 text-sm text-[#D8CEC2] dark:text-[#C8BBB0]">
                                 <div>
-                                    <p className="text-xs font-semibold uppercase tracking-wider text-[#D8CEC2] dark:text-[#96877D] mb-0.5">
+                                    <p className="text-xs font-semibold uppercase tracking-wider text-[#D8CEC2] dark:text-[#9C8B7F] mb-0.5">
                                         Email
                                     </p>
-                                    <a href={`mailto:${personalInfo.email}`} className="text-[#F7F3ED] dark:text-[#F5EFE8] font-medium hover:text-[#D8CEC2] dark:hover:text-[#C0836B] transition-colors">
+                                    <a href={`mailto:${personalInfo.email}`} className="text-[#F7F3ED] dark:text-[#F7EDE2] font-medium hover:text-[#D8CEC2] dark:hover:text-[#FFB86B] transition-colors">
                                         {personalInfo.email}
                                     </a>
                                 </div>
 
                                 <div>
-                                    <p className="text-xs font-semibold uppercase tracking-wider text-[#D8CEC2] dark:text-[#96877D] mb-0.5">
+                                    <p className="text-xs font-semibold uppercase tracking-wider text-[#D8CEC2] dark:text-[#9C8B7F] mb-0.5">
                                         Phone
                                     </p>
-                                    <p className="text-[#F7F3ED] dark:text-[#F5EFE8] font-medium">
-                                        {personalInfo.phone}
-                                    </p>
+                                    <a href={`tel:+91${personalInfo.phone.replace(/\D/g, '').slice(-10)}`} className="text-[#F7F3ED] dark:text-[#F7EDE2] font-medium hover:text-[#D8CEC2] dark:hover:text-[#F59E6B] transition-colors">
+                                        +91 {personalInfo.phone}
+                                    </a>
                                 </div>
 
                                 <div>
-                                    <p className="text-xs font-semibold uppercase tracking-wider text-[#D8CEC2] dark:text-[#96877D] mb-0.5">
+                                    <p className="text-xs font-semibold uppercase tracking-wider text-[#D8CEC2] dark:text-[#9C8B7F] mb-0.5">
                                         Location
                                     </p>
-                                    <p className="text-[#F7F3ED] dark:text-[#F5EFE8] font-medium">
+                                    <p className="text-[#F7F3ED] dark:text-[#F7EDE2] font-medium">
                                         {personalInfo.location}
                                     </p>
                                 </div>
 
                                 <div className="pt-2 flex flex-wrap items-center gap-4 text-xs font-semibold">
                                     {personalInfo.profiles?.linkedin?.url && (
-                                        <a href={personalInfo.profiles.linkedin.url} target="_blank" rel="noopener noreferrer" className="text-[#F7F3ED] dark:text-[#C0836B] hover:text-[#D8CEC2] dark:hover:text-[#A66B57] transition-colors">
+                                        <a href={personalInfo.profiles.linkedin.url} target="_blank" rel="noopener noreferrer" className="text-[#F7F3ED] dark:text-[#FFB86B] hover:text-[#D8CEC2] dark:hover:text-[#F59E6B] transition-colors">
                                             LinkedIn Profile →
                                         </a>
                                     )}
                                     {personalInfo.profiles?.github?.url && (
-                                        <a href={personalInfo.profiles.github.url} target="_blank" rel="noopener noreferrer" className="text-[#F7F3ED] dark:text-[#C0836B] hover:text-[#D8CEC2] dark:hover:text-[#A66B57] transition-colors">
+                                        <a href={personalInfo.profiles.github.url} target="_blank" rel="noopener noreferrer" className="text-[#F7F3ED] dark:text-[#FFB86B] hover:text-[#D8CEC2] dark:hover:text-[#F59E6B] transition-colors">
                                             GitHub Repositories →
                                         </a>
                                     )}
@@ -154,21 +157,28 @@ const Contact = () => {
 
                     {/* Right: Contact Form */}
                     <div className="lg:col-span-7">
-                        <div className="bg-[#1F150B] dark:bg-[#171412] border border-[#4F3028] dark:border-[#40352E] rounded-xl p-6 sm:p-8 shadow-subtle">
-                            <h3 className="text-lg font-bold text-[#F7F3ED] dark:text-[#F5EFE8] mb-6">
+                        <div className="bg-[#1F150B] dark:bg-[#0C0907] border border-[#4F3028] dark:border-[#3A2A20] rounded-xl p-6 sm:p-8 shadow-subtle">
+                            <h3 className="text-lg font-bold text-[#F7F3ED] dark:text-[#F7EDE2] mb-6">
                                 Send a Message
                             </h3>
 
-                            {isSubmitted && (
-                                <div className="mb-6 p-4 rounded-lg bg-[#6E473B]/20 dark:bg-[#A66B57]/20 border border-[#6E473B] dark:border-[#A66B57] text-[#F7F3ED] dark:text-[#F5EFE8] text-sm font-medium">
-                                    Message sent successfully. Thank you for reaching out!
+                            {status && (
+                                <div
+                                    role={status.type === 'error' ? 'alert' : 'status'}
+                                    className={`mb-6 p-4 rounded-lg border text-sm font-medium ${
+                                        status.type === 'error'
+                                            ? 'bg-[#F4A78F]/10 border-[#F4A78F] text-[#F4A78F]'
+                                            : 'bg-[#6E473B]/25 dark:bg-[#FF7A45]/25 border-[#A66B57] text-[#F7F3ED] dark:text-[#F7EDE2]'
+                                    }`}
+                                >
+                                    {status.text}
                                 </div>
                             )}
 
                             <form ref={formRef} onSubmit={handleSubmit} noValidate className="space-y-4">
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
-                                        <label htmlFor="name" className="block text-xs font-semibold text-[#F7F3ED] dark:text-[#F5EFE8] uppercase mb-1">
+                                        <label htmlFor="name" className="block text-xs font-semibold text-[#F7F3ED] dark:text-[#F7EDE2] uppercase mb-1">
                                             Name *
                                         </label>
                                         <input
@@ -176,15 +186,16 @@ const Contact = () => {
                                             id="name"
                                             name="name"
                                             value={formData.name}
+                                            aria-invalid={!!errors.name}
                                             onChange={handleChange}
                                             placeholder="Your Name"
-                                            className="w-full px-3.5 py-2.5 rounded-lg bg-[#291C0E] dark:bg-[#100E0C] border border-[#4F3028] dark:border-[#40352E] text-sm text-[#F7F3ED] dark:text-[#F5EFE8] placeholder-[#998075] dark:placeholder-[#96877D] focus:outline-none focus:border-[#D8CEC2] dark:focus:border-[#A66B57] transition-colors"
+                                            className="w-full px-3.5 py-2.5 rounded-lg bg-[#291C0E] dark:bg-[#080605] border border-[#4F3028] dark:border-[#3A2A20] text-sm text-[#F7F3ED] dark:text-[#F7EDE2] placeholder-[#998075] dark:placeholder-[#9C8B7F] aria-[invalid=true]:border-[#F4A78F] focus:outline-none focus:border-[#D8CEC2] dark:focus:border-[#F59E6B] transition-colors"
                                         />
-                                        {errors.name && <p className="mt-1 text-xs text-[#EDE6DA] dark:text-[#C8BBB0] font-semibold">{errors.name}</p>}
+                                        {errors.name && <p className="mt-1 text-xs text-[#F4A78F] font-semibold" role="alert">{errors.name}</p>}
                                     </div>
 
                                     <div>
-                                        <label htmlFor="email" className="block text-xs font-semibold text-[#F7F3ED] dark:text-[#F5EFE8] uppercase mb-1">
+                                        <label htmlFor="email" className="block text-xs font-semibold text-[#F7F3ED] dark:text-[#F7EDE2] uppercase mb-1">
                                             Email *
                                         </label>
                                         <input
@@ -192,16 +203,17 @@ const Contact = () => {
                                             id="email"
                                             name="email"
                                             value={formData.email}
+                                            aria-invalid={!!errors.email}
                                             onChange={handleChange}
                                             placeholder="your.email@example.com"
-                                            className="w-full px-3.5 py-2.5 rounded-lg bg-[#291C0E] dark:bg-[#100E0C] border border-[#4F3028] dark:border-[#40352E] text-sm text-[#F7F3ED] dark:text-[#F5EFE8] placeholder-[#998075] dark:placeholder-[#96877D] focus:outline-none focus:border-[#D8CEC2] dark:focus:border-[#A66B57] transition-colors"
+                                            className="w-full px-3.5 py-2.5 rounded-lg bg-[#291C0E] dark:bg-[#080605] border border-[#4F3028] dark:border-[#3A2A20] text-sm text-[#F7F3ED] dark:text-[#F7EDE2] placeholder-[#998075] dark:placeholder-[#9C8B7F] aria-[invalid=true]:border-[#F4A78F] focus:outline-none focus:border-[#D8CEC2] dark:focus:border-[#F59E6B] transition-colors"
                                         />
-                                        {errors.email && <p className="mt-1 text-xs text-[#EDE6DA] dark:text-[#C8BBB0] font-semibold">{errors.email}</p>}
+                                        {errors.email && <p className="mt-1 text-xs text-[#F4A78F] font-semibold" role="alert">{errors.email}</p>}
                                     </div>
                                 </div>
 
                                 <div>
-                                    <label htmlFor="subject" className="block text-xs font-semibold text-[#F7F3ED] dark:text-[#F5EFE8] uppercase mb-1">
+                                    <label htmlFor="subject" className="block text-xs font-semibold text-[#F7F3ED] dark:text-[#F7EDE2] uppercase mb-1">
                                         Subject *
                                     </label>
                                     <input
@@ -209,15 +221,16 @@ const Contact = () => {
                                         id="subject"
                                         name="subject"
                                         value={formData.subject}
+                                        aria-invalid={!!errors.subject}
                                         onChange={handleChange}
                                         placeholder="Software Development Opportunity / Inquiry"
-                                        className="w-full px-3.5 py-2.5 rounded-lg bg-[#291C0E] dark:bg-[#100E0C] border border-[#4F3028] dark:border-[#40352E] text-sm text-[#F7F3ED] dark:text-[#F5EFE8] placeholder-[#998075] dark:placeholder-[#96877D] focus:outline-none focus:border-[#D8CEC2] dark:focus:border-[#A66B57] transition-colors"
+                                        className="w-full px-3.5 py-2.5 rounded-lg bg-[#291C0E] dark:bg-[#080605] border border-[#4F3028] dark:border-[#3A2A20] text-sm text-[#F7F3ED] dark:text-[#F7EDE2] placeholder-[#998075] dark:placeholder-[#9C8B7F] aria-[invalid=true]:border-[#F4A78F] focus:outline-none focus:border-[#D8CEC2] dark:focus:border-[#F59E6B] transition-colors"
                                     />
-                                    {errors.subject && <p className="mt-1 text-xs text-[#EDE6DA] dark:text-[#C8BBB0] font-semibold">{errors.subject}</p>}
+                                    {errors.subject && <p className="mt-1 text-xs text-[#F4A78F] font-semibold" role="alert">{errors.subject}</p>}
                                 </div>
 
                                 <div>
-                                    <label htmlFor="message" className="block text-xs font-semibold text-[#F7F3ED] dark:text-[#F5EFE8] uppercase mb-1">
+                                    <label htmlFor="message" className="block text-xs font-semibold text-[#F7F3ED] dark:text-[#F7EDE2] uppercase mb-1">
                                         Message *
                                     </label>
                                     <textarea
@@ -225,11 +238,12 @@ const Contact = () => {
                                         name="message"
                                         rows={4}
                                         value={formData.message}
+                                        aria-invalid={!!errors.message}
                                         onChange={handleChange}
                                         placeholder="Write your message here..."
-                                        className="w-full px-3.5 py-2.5 rounded-lg bg-[#291C0E] dark:bg-[#100E0C] border border-[#4F3028] dark:border-[#40352E] text-sm text-[#F7F3ED] dark:text-[#F5EFE8] placeholder-[#998075] dark:placeholder-[#96877D] focus:outline-none focus:border-[#D8CEC2] dark:focus:border-[#A66B57] transition-colors resize-none"
+                                        className="w-full px-3.5 py-2.5 rounded-lg bg-[#291C0E] dark:bg-[#080605] border border-[#4F3028] dark:border-[#3A2A20] text-sm text-[#F7F3ED] dark:text-[#F7EDE2] placeholder-[#998075] dark:placeholder-[#9C8B7F] aria-[invalid=true]:border-[#F4A78F] focus:outline-none focus:border-[#D8CEC2] dark:focus:border-[#F59E6B] transition-colors resize-none"
                                     />
-                                    {errors.message && <p className="mt-1 text-xs text-[#EDE6DA] dark:text-[#C8BBB0] font-semibold">{errors.message}</p>}
+                                    {errors.message && <p className="mt-1 text-xs text-[#F4A78F] font-semibold" role="alert">{errors.message}</p>}
                                 </div>
 
                                 <button

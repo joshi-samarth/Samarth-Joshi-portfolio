@@ -1,4 +1,5 @@
 import React from 'react';
+import { MotionConfig } from 'framer-motion';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -11,10 +12,17 @@ import CodingProfiles from './components/CodingProfiles';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
+import { usePageEffects, ScrollProgress, CursorGlow, TechMarquee } from './components/Effects';
 
 function App() {
+    usePageEffects();
+
     return (
-        <div className="min-h-screen bg-[#F7F3ED] dark:bg-[#171412] text-[#291C0E] dark:text-[#F5EFE8] antialiased selection:bg-[#6E473B] selection:text-[#F7F3ED] dark:selection:bg-[#A66B57] dark:selection:text-[#F5EFE8] transition-colors duration-300">
+        <MotionConfig reducedMotion="user">
+        <div className="min-h-screen bg-[#F7F3ED] dark:bg-[#0C0907] text-[#291C0E] dark:text-[#F7EDE2] antialiased selection:bg-[#6E473B] selection:text-[#F7F3ED] dark:selection:bg-[#FF7A45] dark:selection:text-[#1A0F08] transition-colors duration-300">
+            <ScrollProgress />
+            <CursorGlow />
+
             {/* Sticky Navigation Header */}
             <Header />
 
@@ -22,6 +30,9 @@ function App() {
             <main>
                 {/* 1. Hero Section */}
                 <Hero />
+
+                {/* Infinite tech-stack strip */}
+                <TechMarquee />
 
                 {/* 2. About Me */}
                 <About />
@@ -54,6 +65,7 @@ function App() {
             {/* Smooth Scroll to Top Widget */}
             <ScrollToTop />
         </div>
+        </MotionConfig>
     );
 }
 

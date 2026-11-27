@@ -44,7 +44,7 @@ const TechIcon = ({
             aria-label={name}
         >
             <div 
-                className={`${sizeClasses[size]} rounded-xl bg-[#EDE6DA] dark:bg-[#211C19] border border-[#D8CEC2] dark:border-[#40352E] flex items-center justify-center transition-all duration-200 group-hover:scale-110 group-hover:border-[#6E473B] dark:group-hover:border-[#A66B57] group-focus:scale-110 group-focus:border-[#6E473B] dark:group-focus:border-[#A66B57]`}
+                className={`${sizeClasses[size]} rounded-xl bg-[#EDE6DA] dark:bg-[#120D0A] border border-[#D8CEC2] dark:border-[#3A2A20] flex items-center justify-center transition-all duration-200 group-hover:scale-110 group-hover:border-[#6E473B] dark:group-hover:border-[#FF7A45] group-focus:scale-110 group-focus:border-[#6E473B] dark:group-focus:border-[#FF7A45]`}
                 style={{
                     color: color || 'currentColor'
                 }}
@@ -53,7 +53,7 @@ const TechIcon = ({
             </div>
 
             {showLabel && (
-                <span className="mt-2 text-xs font-medium text-[#6E473B] dark:text-[#C8BBB0] text-center truncate max-w-[80px]">
+                <span className="mt-2 text-xs font-medium text-[#4A3A2E] dark:text-[#C8BBB0] text-center truncate max-w-[80px]">
                     {name}
                 </span>
             )}
@@ -64,7 +64,7 @@ const TechIcon = ({
                     isHovered ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 pointer-events-none'
                 }`}
             >
-                <div className="bg-[#291C0E] text-[#F7F3ED] dark:bg-[#28211D] dark:text-[#F5EFE8] text-xs font-semibold px-2.5 py-1.5 rounded-md shadow-lg border border-[#4F3028] dark:border-[#40352E] whitespace-nowrap flex flex-col items-center">
+                <div className="bg-[#291C0E] text-[#F7F3ED] dark:bg-[#1A130F] dark:text-[#F7EDE2] text-xs font-semibold px-2.5 py-1.5 rounded-md shadow-lg border border-[#4F3028] dark:border-[#3A2A20] whitespace-nowrap flex flex-col items-center">
                     <span>{name}</span>
                     {description && (
                         <span className="text-[10px] font-normal text-[#D8CEC2] dark:text-[#C8BBB0] max-w-[180px] text-center whitespace-normal mt-0.5">

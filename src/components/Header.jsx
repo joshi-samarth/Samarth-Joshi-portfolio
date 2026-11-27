@@ -1,56 +1,75 @@
-import React, { useState } from 'react';
-import { useDarkMode, useScrollPosition, useActiveSection } from '../hooks/useCustomHooks';
+import React, { useState, useEffect } from 'react';
+import { FaSun, FaMoon } from 'react-icons/fa';
+import { useDarkMode, useActiveSection } from '../hooks/useCustomHooks';
 import { personalInfo, navLinks } from '../data/data';
+
+const scrollToSection = (sectionId) => {
+    const element = document.getElementById(sectionId);
+    if (!element) return;
+    const offset = 70;
+    const offsetPosition = element.getBoundingClientRect().top + window.scrollY - offset;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: offsetPosition, behavior: reduceMotion ? 'auto' : 'smooth' });
+};
+
+const ThemeToggle = ({ isDark, onToggle }) => (
+    <button
+        onClick={onToggle}
+        className="w-9 h-9 flex items-center justify-center rounded-md text-[#291C0E] dark:text-[#F7EDE2] bg-[#EDE6DA] dark:bg-[#120D0A] hover:bg-[#D8CEC2] dark:hover:bg-[#3A2A20] border border-[#D8CEC2] dark:border-[#3A2A20] transition-colors"
+        aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+        title={isDark ? 'Light mode' : 'Dark mode'}
+    >
+        {isDark ? <FaSun className="w-4 h-4" /> : <FaMoon className="w-4 h-4" />}
+    </button>
+);
 
 const Header = () => {
     const [isDark, setIsDark] = useDarkMode();
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-    const scrollPosition = useScrollPosition();
 
     const sectionIds = navLinks.map(link => link.href);
     const activeSection = useActiveSection(sectionIds);
 
-    const scrollToSection = (sectionId) => {
-        const element = document.getElementById(sectionId);
-        if (element) {
-            const offset = 70;
-            const elementPosition = element.getBoundingClientRect().top;
-            const offsetPosition = elementPosition + window.pageYOffset - offset;
+    // Close the mobile menu with Escape
+    useEffect(() => {
+        if (!isMobileMenuOpen) return;
+        const onKey = (e) => e.key === 'Escape' && setIsMobileMenuOpen(false);
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [isMobileMenuOpen]);
 
-            window.scrollTo({
-                top: offsetPosition,
-                behavior: 'smooth'
-            });
-            setIsMobileMenuOpen(false);
-        }
+    const goTo = (id) => {
+        scrollToSection(id);
+        setIsMobileMenuOpen(false);
     };
 
     return (
         <header
-            className="fixed top-0 left-0 right-0 z-50 transition-colors duration-300 bg-[#F7F3ED]/90 dark:bg-[#171412]/90 backdrop-blur-md border-b border-[#D8CEC2] dark:border-[#40352E]"
+            className="fixed top-0 left-0 right-0 z-50 transition-colors duration-300 bg-[#F7F3ED]/90 dark:bg-[#0C0907]/90 backdrop-blur-md border-b border-[#D8CEC2] dark:border-[#3A2A20]"
         >
             <nav className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between" aria-label="Main Navigation">
-                
+
                 {/* Brand Name / Logo */}
                 <button
-                    onClick={() => scrollToSection('home')}
-                    className="text-base font-extrabold text-[#291C0E] dark:text-[#F5EFE8] hover:text-[#6E473B] dark:hover:text-[#A66B57] transition-colors tracking-tight"
+                    onClick={() => goTo('home')}
+                    className="text-base font-extrabold text-[#291C0E] dark:text-[#F7EDE2] hover:text-[#6E473B] dark:hover:text-[#F59E6B] transition-colors tracking-tight"
                 >
-                    {personalInfo.name}
+                    {personalInfo.shortName}
                 </button>
 
                 {/* Desktop Navigation Links */}
-                <div className="hidden md:flex items-center space-x-6">
+                <div className="hidden md:flex items-center gap-6">
                     {navLinks.map((link) => {
                         const isActive = activeSection === link.href;
                         return (
                             <button
                                 key={link.href}
-                                onClick={() => scrollToSection(link.href)}
-                                className={`text-sm font-medium transition-colors ${
+                                onClick={() => goTo(link.href)}
+                                aria-current={isActive ? 'true' : undefined}
+                                className={`text-sm font-medium py-1 border-b-2 transition-colors ${
                                     isActive
-                                        ? 'text-[#6E473B] dark:text-[#A66B57] font-bold border-b-2 border-[#6E473B] dark:border-[#A66B57] pb-0.5'
-                                        : 'text-[#291C0E] dark:text-[#C8BBB0] hover:text-[#6E473B] dark:hover:text-[#C0836B]'
+                                        ? 'text-[#6E473B] dark:text-[#F59E6B] border-[#6E473B] dark:border-[#F59E6B]'
+                                        : 'text-[#291C0E] dark:text-[#C8BBB0] border-transparent hover:text-[#6E473B] dark:hover:text-[#F59E6B]'
                                 }`}
                             >
                                 {link.name}
@@ -59,21 +78,11 @@ const Header = () => {
                     })}
                 </div>
 
-                {/* Actions: Resume CTA & Theme Toggle */}
-                <div className="hidden md:flex items-center space-x-4">
-                    {/* Theme Toggle Button */}
-                    <button
-                        onClick={() => setIsDark(!isDark)}
-                        className="text-xs font-semibold text-[#291C0E] dark:text-[#F5EFE8] bg-[#EDE6DA] dark:bg-[#211C19] hover:bg-[#D8CEC2]/50 dark:hover:bg-[#40352E]/50 px-3 py-1.5 rounded-md border border-[#D8CEC2] dark:border-[#40352E] transition-colors"
-                        aria-label="Toggle dark mode"
-                    >
-                        {isDark ? '☀️ Light Mode' : '🌙 Dark Mode'}
-                    </button>
-
-                    {/* Resume Button */}
+                {/* Actions: Theme Toggle & Resume CTA */}
+                <div className="hidden md:flex items-center gap-3">
+                    <ThemeToggle isDark={isDark} onToggle={() => setIsDark(!isDark)} />
                     <a
                         href={personalInfo.resumeUrl}
-                        download
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-primary"
@@ -82,20 +91,17 @@ const Header = () => {
                     </a>
                 </div>
 
-                {/* Mobile Hamburger & Theme Button */}
-                <div className="flex md:hidden items-center space-x-3">
-                    <button
-                        onClick={() => setIsDark(!isDark)}
-                        className="text-xs font-semibold text-[#291C0E] dark:text-[#F5EFE8] bg-[#EDE6DA] dark:bg-[#211C19] px-2.5 py-1 rounded border border-[#D8CEC2] dark:border-[#40352E]"
-                    >
-                        {isDark ? '☀️ Light' : '🌙 Dark'}
-                    </button>
+                {/* Mobile: Theme Toggle & Hamburger */}
+                <div className="flex md:hidden items-center gap-2">
+                    <ThemeToggle isDark={isDark} onToggle={() => setIsDark(!isDark)} />
                     <button
                         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                        className="p-2 text-[#291C0E] dark:text-[#F5EFE8] focus:outline-none"
-                        aria-label="Toggle menu"
+                        className="p-2 text-[#291C0E] dark:text-[#F7EDE2]"
+                        aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+                        aria-expanded={isMobileMenuOpen}
+                        aria-controls="mobile-menu"
                     >
-                        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             {isMobileMenuOpen ? (
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
                             ) : (
@@ -109,20 +115,29 @@ const Header = () => {
 
             {/* Mobile Navigation Menu */}
             {isMobileMenuOpen && (
-                <div className="md:hidden bg-[#F7F3ED] dark:bg-[#171412] border-b border-[#D8CEC2] dark:border-[#40352E] px-4 py-4 space-y-3">
-                    {navLinks.map((link) => (
-                        <button
-                            key={link.href}
-                            onClick={() => scrollToSection(link.href)}
-                            className="block w-full text-left py-2 text-sm font-medium text-[#291C0E] dark:text-[#C8BBB0] hover:text-[#6E473B] dark:hover:text-[#A66B57]"
-                        >
-                            {link.name}
-                        </button>
-                    ))}
-                    <div className="pt-2 border-t border-[#D8CEC2] dark:border-[#40352E]">
+                <div id="mobile-menu" className="md:hidden bg-[#F7F3ED] dark:bg-[#0C0907] border-b border-[#D8CEC2] dark:border-[#3A2A20] px-4 py-4 space-y-1">
+                    {navLinks.map((link) => {
+                        const isActive = activeSection === link.href;
+                        return (
+                            <button
+                                key={link.href}
+                                onClick={() => goTo(link.href)}
+                                aria-current={isActive ? 'true' : undefined}
+                                className={`block w-full text-left py-2.5 text-sm font-medium ${
+                                    isActive
+                                        ? 'text-[#6E473B] dark:text-[#F59E6B]'
+                                        : 'text-[#291C0E] dark:text-[#C8BBB0] hover:text-[#6E473B] dark:hover:text-[#F59E6B]'
+                                }`}
+                            >
+                                {link.name}
+                            </button>
+                        );
+                    })}
+                    <div className="pt-3 border-t border-[#D8CEC2] dark:border-[#3A2A20]">
                         <a
                             href={personalInfo.resumeUrl}
-                            download
+                            target="_blank"
+                            rel="noopener noreferrer"
                             className="btn-primary w-full text-center"
                         >
                             Resume

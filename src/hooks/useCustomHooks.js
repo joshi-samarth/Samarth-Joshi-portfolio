@@ -5,10 +5,11 @@ export const useDarkMode = () => {
     const [isDark, setIsDark] = useState(() => {
         try {
             const saved = localStorage.getItem('darkMode');
-            return saved ? JSON.parse(saved) : false;
+            if (saved !== null) return JSON.parse(saved);
         } catch {
-            return false;
+            // storage unavailable — fall through to system preference
         }
+        return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
     });
 
     useEffect(() => {
