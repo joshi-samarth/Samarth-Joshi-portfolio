@@ -56,22 +56,30 @@ const Contact = () => {
         const templateID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
         const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
-        const mailtoUrl = `mailto:${personalInfo.email}?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(`Name: ${formData.name}
-Email: ${formData.email}
-
-Message:
-${formData.message}`)}`;
-
-        if (!(serviceID && templateID && publicKey)) {
-            // No email service configured: hand off to the visitor's email app
-            window.location.href = mailtoUrl;
-            setIsSubmitting(false);
-            setStatus({ type: 'info', text: `Your email app should open with this message. If it doesn't, email me at ${personalInfo.email}.` });
-            return;
-        }
-
         try {
-            await emailjs.sendForm(serviceID, templateID, formRef.current, publicKey);
+            if (serviceID && templateID && publicKey) {
+                await emailjs.sendForm(serviceID, templateID, formRef.current, publicKey);
+            } else {
+                // No EmailJS keys: send straight to the inbox via FormSubmit (no signup needed)
+                const res = await fetch(`https://formsubmit.co/ajax/${personalInfo.email}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                    body: JSON.stringify({
+                        name: formData.name,
+                        email: formData.email,
+                        subject: formData.subject,
+                        message: formData.message,
+                        _subject: `Portfolio: ${formData.subject}`,
+                        _replyto: formData.email,
+                        _template: 'table',
+                        _captcha: 'false'
+                    })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || String(data.success) !== 'true') {
+                    throw new Error(data.message || `HTTP ${res.status}`);
+                }
+            }
             setStatus({ type: 'success', text: "Message sent. Thank you for reaching out, I'll reply soon!" });
             setFormData({ name: '', email: '', subject: '', message: '' });
         } catch (error) {
