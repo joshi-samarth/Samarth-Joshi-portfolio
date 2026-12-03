@@ -96,7 +96,7 @@ const Contact = () => {
             className="py-20 bg-[#291C0E] dark:bg-[#080605] text-[#F7F3ED] dark:text-[#F7EDE2] border-t border-[#4F3028] dark:border-[#3A2A20] transition-colors duration-300"
         >
             <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-                
+
                 {/* Section Header */}
                 <div data-reveal className="max-w-2xl mb-12">
                     <p className="section-subtitle !text-[#D8CEC2] dark:!text-[#C8BBB0] mb-1">
@@ -111,7 +111,7 @@ const Contact = () => {
                 </div>
 
                 <div data-reveal className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-                    
+
                     {/* Left: Contact Info */}
                     <div className="lg:col-span-5 space-y-6">
                         <div className="bg-[#1F150B] dark:bg-[#0C0907] border border-[#4F3028] dark:border-[#3A2A20] rounded-xl p-6 sm:p-8 space-y-6 shadow-subtle">
@@ -173,11 +173,10 @@ const Contact = () => {
                             {status && (
                                 <div
                                     role={status.type === 'error' ? 'alert' : 'status'}
-                                    className={`mb-6 p-4 rounded-lg border text-sm font-medium ${
-                                        status.type === 'error'
+                                    className={`mb-6 p-4 rounded-lg border text-sm font-medium ${status.type === 'error'
                                             ? 'bg-[#F4A78F]/10 border-[#F4A78F] text-[#F4A78F]'
                                             : 'bg-[#6E473B]/25 dark:bg-[#FF7A45]/25 border-[#A66B57] text-[#F7F3ED] dark:text-[#F7EDE2]'
-                                    }`}
+                                        }`}
                                 >
                                     {status.text}
                                 </div>
