@@ -449,6 +449,7 @@ html:not(.dark) .brand-icon[data-tone="light"] {
         flex-wrap: wrap;
         width: auto;
         justify-content: center;
+        row-gap: 1rem;
         animation: none !important;
     }
 
