@@ -76,7 +76,7 @@ const Hero = () => {
     return (
         <section
             id="home"
-            className="relative overflow-hidden pt-32 pb-16 md:pt-40 md:pb-24 bg-[#F7F3ED] dark:bg-[#0C0907] transition-colors duration-300"
+            className="relative overflow-hidden min-h-screen flex flex-col justify-center pt-24 pb-8 md:pt-24 md:pb-10 bg-[#F7F3ED] dark:bg-[#0C0907] transition-colors duration-300"
         >
             {/* Animated background: aurora blobs + dot grid */}
             <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
@@ -86,11 +86,11 @@ const Hero = () => {
                 <div className="hero-grid" />
             </div>
 
-            <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+            <div className="relative w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 items-center">
 
                     {/* Left Column */}
-                    <div className="md:col-span-7 space-y-6 text-left">
+                    <div className="md:col-span-7 space-y-4 sm:space-y-5 text-left">
 
                         <motion.div {...fadeUp(0)} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border border-[#D8CEC2] dark:border-[#3A2A20] bg-[#EDE6DA]/70 dark:bg-[#1A130F]/70 backdrop-blur text-[#4A3A2E] dark:text-[#C8BBB0]">
                             <span className="relative flex h-2 w-2">
@@ -143,7 +143,7 @@ const Hero = () => {
                         </motion.dl>
 
                         {/* Social / Profile Icons */}
-                        <motion.div {...fadeUp(1.1)} className="pt-5 border-t border-[#D8CEC2] dark:border-[#3A2A20]">
+                        <motion.div {...fadeUp(1.1)} className="pt-4 border-t border-[#D8CEC2] dark:border-[#3A2A20]">
                             <div className="flex flex-wrap items-center gap-3">
                                 {profileList.map((profile) => {
                                     const Icon = profile.icon;
@@ -170,7 +170,7 @@ const Hero = () => {
                     </div>
 
                     {/* Right Column: Profile Image */}
-                    <div className="md:col-span-5 flex justify-center md:justify-end">
+                    <div className="md:col-span-5 flex justify-center items-center">
                         <motion.div
                             initial={{ opacity: 0, scale: 0.9, rotate: -4 }}
                             animate={{ opacity: 1, scale: 1, rotate: 0 }}
@@ -204,7 +204,7 @@ const Hero = () => {
                     {...fadeUp(1.4)}
                     onClick={() => scrollToSection('about')}
                     aria-label="Scroll to About section"
-                    className="hidden md:flex mx-auto mt-16 flex-col items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-[#6B5A4E] dark:text-[#9C8B7F] hover:text-[#6E473B] dark:hover:text-[#F59E6B]"
+                    className="hidden md:flex mx-auto mt-8 flex-col items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-[#6B5A4E] dark:text-[#9C8B7F] hover:text-[#6E473B] dark:hover:text-[#F59E6B]"
                 >
                     Scroll
                     <span className="relative block w-5 h-8 rounded-full border-2 border-current">
