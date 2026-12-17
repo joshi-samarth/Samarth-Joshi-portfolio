@@ -1,36 +1,6 @@
-# Images Directory
+# Portfolio images
 
-Place your images in this directory structure:
-
-## Required Images:
-
-### Profile
-- `avatar.jpg` - Your profile picture (recommended: 400x400px)
-
-### Projects
-Place project screenshots in `projects/` folder:
-- `ecommerce.jpg`
-- `taskapp.jpg`
-- `chat.jpg`
-- `weather.jpg`
-- `cms.jpg`
-- `fitness.jpg`
-
-Recommended size: 600x400px or 1200x800px
-
-### Testimonials (Optional)
-Place testimonial profile pictures in `testimonials/` folder:
-- `person1.jpg`
-- `person2.jpg`
-- `person3.jpg`
-
-Recommended size: 100x100px
-
-### Resume
-- `resume.pdf` - Your resume file
-
-## Tips:
-- Use optimized images (compressed JPG or WebP)
-- Keep file sizes under 500KB for better performance
-- Use descriptive filenames
-- Images will use fallback placeholders if not found
+Add project screenshots here as optimized WebP or PNG files. Use a landscape crop near 3:2.
+Set image to /images/your-file.webp in the matching entry in src/data/data.js.
+Set liveDemo and githubUrl to public HTTPS links when available.
+With empty values the project displays its illustration and the case study only.
