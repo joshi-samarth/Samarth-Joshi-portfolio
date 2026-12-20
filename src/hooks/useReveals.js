@@ -30,8 +30,29 @@ export function useReveals(pathname) {
       running.add(hero)
     }
     document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el))
+    // Project filtering and pagination insert cards without changing the route.
+    const mutations = new MutationObserver(records => {
+      for (const record of records) {
+        for (const node of record.addedNodes) {
+          if (!(node instanceof Element)) continue
+          if (node.matches('[data-reveal]')) observer.observe(node)
+          node.querySelectorAll('[data-reveal]').forEach(element => observer.observe(element))
+        }
+        for (const node of record.removedNodes) {
+          if (!(node instanceof Element) || node.isConnected) continue
+          const remove = element => {
+            observer.unobserve(element)
+            running.delete(element)
+          }
+          if (node.matches('[data-reveal]')) remove(node)
+          node.querySelectorAll('[data-reveal]').forEach(remove)
+        }
+      }
+    })
+    mutations.observe(document.querySelector('main'), { childList: true, subtree: true })
     function stopAll() {
       observer.disconnect()
+      mutations.disconnect()
       running.forEach(target => {
         target.classList.remove('entered')
       })

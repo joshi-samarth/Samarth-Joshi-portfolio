@@ -12,11 +12,12 @@ function SkillGroup({ group, skills, index }) {
 }
 
 export default function Skills() {
-  return <section className="wrap section split" id="skills" tabIndex={-1}>
+  return <section className="wrap section" id="skills" tabIndex={-1}>
     <h2 data-reveal="text">Technical Toolbox<span>.</span></h2>
-    <dl>
+    <p className="section-intro">The languages, frameworks and engineering fundamentals I use to build and maintain software.</p>
+    <dl className="skills-grid">
       {skillsData.map(([group, skills], index) => <SkillGroup key={group} group={group} skills={skills} index={index} />)}
-      <div data-reveal="up"><dt>Coding profiles</dt><dd><Profiles group="coding" /></dd></div>
+      <div className="coding-row" data-reveal="up"><dt>Coding profiles</dt><dd><Profiles group="coding" /></dd></div>
     </dl>
   </section>
 }

@@ -3,6 +3,7 @@ import { BrowserRouter, Link, Routes, Route, useLocation } from 'react-router-do
 import Header from './components/Header'
 import Hero from './components/Hero'
 import Projects from './components/Projects'
+import ProjectArchive from './components/ProjectArchive'
 import CaseStudy from './components/CaseStudy'
 import InternshipTimeline from './components/InternshipTimeline'
 import Skills from './components/Skills'
@@ -63,6 +64,7 @@ function Page() {
     <main id="main" tabIndex={-1}>
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/projects" element={<ProjectArchive />} />
         <Route path="/projects/:slug" element={<CaseStudy />} />
         <Route path="*" element={<div className="wrap section"><h1>Page not found</h1><Link to="/">Return home</Link></div>} />
       </Routes>

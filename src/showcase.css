@@ -1,0 +1,161 @@
+/* The featured project retains the editorial layout. Smaller cards share one grid. */
+.work { padding-bottom: clamp(42px, 5vw, 68px); }
+.project-featured { padding-bottom: 38px; }
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 38px 26px;
+}
+.work .project-grid { padding-top: 30px; border-top: 1px solid var(--rule); }
+.project-grid-item { min-width: 0; }
+.project-compact {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  height: 100%;
+  min-width: 0;
+  padding: 0;
+  gap: 0;
+}
+.project-compact .preview { flex: none; order: 0; aspect-ratio: 1.65; border-radius: 8px; }
+.project-image-fallback { height: 100%; display: grid; place-items: center; padding: 20px; text-align: center; color: var(--muted); }
+.project-compact .project-copy { display: flex; flex-direction: column; flex: 1; padding-block: 19px 0; }
+.project-compact h3 { font-size: clamp(1.65rem, 2.5vw, 2.25rem); margin: 9px 0 10px; text-wrap: pretty; }
+.project-compact .label { font-size: .68rem; letter-spacing: .095em; }
+.project-compact p:not(.label) { font-size: .96rem; line-height: 1.55; }
+.project-compact .stack { margin-block: 16px 19px; gap: 6px; }
+.project-compact .stack li { font-size: .75rem; padding: 4px 7px; gap: 5px; }
+.project-compact .stack .brand-icon { width: 15px; height: 15px; }
+.project-compact .project-links { margin-top: auto; gap: 10px 14px; }
+.project-compact .project-links .link { font-size: .85rem; }
+.archive-callout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--rule);
+  margin-top: 36px;
+  padding-top: 24px;
+}
+.archive-callout > span { color: var(--muted); font-size: .88rem; }
+.archive-callout .button { min-width: 205px; }
+
+.project-archive { padding-block: clamp(40px, 5vw, 72px); }
+.project-archive > .link { color: var(--accent); }
+.project-archive h1 { margin-top: 30px; font-size: clamp(3rem, 6vw, 5.4rem); }
+.project-archive .lead { max-width: 35em; }
+.archive-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  border-block: 1px solid var(--rule);
+  margin-block: 32px 28px;
+  padding-block: 15px;
+}
+.archive-filters { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.filter-button {
+  min-height: 42px;
+  padding: 6px 15px;
+  color: var(--body);
+  font-size: .9rem;
+  font-weight: 550;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+.filter-button:hover { color: var(--accent); border-color: var(--copper); }
+.filter-button[aria-pressed=true] {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.archive-count { font-size: .88rem; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+.archive-pagination, .archive-empty {
+  margin-top: 40px;
+  padding-block: 25px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.archive-pagination p, .archive-empty p { color: var(--muted); font-size: .92rem; }
+
+/* All existing skills are visible, with headings and dividers using the full width. */
+#skills .section-intro { margin-top: 12px; max-width: 52em; font-size: 1.05rem; }
+#skills .skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 40px;
+  margin-top: 30px;
+}
+#skills .skills-grid > div {
+  display: block;
+  margin: 0;
+  padding: 20px 0 22px;
+  border-top: 1px solid var(--rule);
+}
+#skills .skill-group dt { font-size: 1.1rem; margin-bottom: 13px; font-weight: 650; }
+#skills .stack { gap: 13px 20px; }
+#skills .stack li { font-size: .94rem; }
+#skills .stack li:hover { color: var(--accent); }
+#skills .skills-grid > .coding-row {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 20px 36px;
+  flex-wrap: wrap;
+  padding-bottom: 0;
+}
+
+/* Narrow the metadata/heading column where long copy previously left excessive open space. */
+@media (min-width: 821px) {
+  #about.split, #contact.split { grid-template-columns: 26% minmax(0, 1fr); gap: 6%; }
+  #experience .row, .study .row { grid-template-columns: 25% minmax(0, 1fr); }
+  #about p { max-width: 78ch; }
+}
+
+@media (max-width: 1000px) {
+  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 22px; }
+  #projects .project-grid:has(> :nth-child(3):last-child) .project-grid-item:last-child {
+    grid-column: 1 / -1;
+    width: calc((100% - 22px) / 2);
+    justify-self: center;
+  }
+}
+@media (max-width: 680px) {
+  .project-grid { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  #projects .project-grid:has(> :nth-child(3):last-child) .project-grid-item:last-child { width: 100%; }
+  .project-featured { padding-bottom: 28px; }
+  .project-grid-item + .project-grid-item { border-top: 1px solid var(--rule); padding-top: 26px; }
+  .project-compact h3 { font-size: 2rem; }
+  .archive-callout { align-items: stretch; flex-direction: column; gap: 12px; }
+  .archive-callout .button { align-self: flex-start; }
+  .archive-filters { gap: 7px; }
+  .filter-button { padding-inline: 12px; font-size: .84rem; }
+  #skills .skills-grid { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 23px; }
+  #skills .skills-grid > div { padding-block: 18px; }
+  #skills .skills-grid > .coding-row { padding-bottom: 0; gap: 10px 22px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-grid-item.entered { animation: grid-item-arrival 480ms var(--ease-out) calc(var(--tile-step, 0) * 85ms) backwards; }
+  @keyframes grid-item-arrival { from { opacity: .55; translate: 0 14px; } }
+  .project-compact .preview.entered {
+    animation-delay: calc(var(--project-step, 0) * 85ms);
+    --crop: 0 0 25% 0;
+  }
+  .skill-group.entered .stack li {
+    animation: skill-arrival 420ms var(--ease-out) calc(var(--icon-step, 0) * 45ms) backwards;
+  }
+  .skill-group .stack li:nth-child(2) { --icon-step: 1; }
+  .skill-group .stack li:nth-child(3) { --icon-step: 2; }
+  .skill-group .stack li:nth-child(4) { --icon-step: 3; }
+  .skill-group .stack li:nth-child(5) { --icon-step: 4; }
+  .skill-group .stack li:nth-child(6) { --icon-step: 5; }
+  .skill-group .stack li:nth-child(n+7) { --icon-step: 6; }
+  @keyframes skill-arrival { from { opacity: .45; translate: -6px 7px; scale: .95; } }
+  .filter-button { transition: color var(--hover), background var(--hover), border-color var(--hover); }
+}

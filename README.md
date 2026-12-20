@@ -1,12 +1,15 @@
 
 # Samarth Joshi’s portfolio
 
-Run `npm ci` and `npm run dev` for local development. Use `npm run lint`, `npm run build` and `npm run preview` to check a production build.
+Run `npm ci` and `npm run dev` for local development. Use `npm run lint`, `npm run typecheck`, `npm run build` and `npm run preview` to check a production build.
 
 ## Updating content
 
-Edit [data.js](src/data/data.js) to change the profile, experience, education and projects. Each project ID becomes a permanent path under `/projects/`. Vercel serves the app at those paths through [vercel.json](vercel.json).
+Edit [data.js](src/data/data.js) to change the profile, experience, education and skills. Add and update projects in the typed [projects.ts](src/data/projects.ts) collection. The full archive and each case study are served through [vercel.json](vercel.json).
 
+- Give each project a unique, permanent `slug` for its `/projects/<slug>` case study route.
+- Set `featured` to true for the featured homepage project. `displayOrder` determines ordering, and the homepage automatically selects up to four records.
+- Assign a primary `category` and optional `tags` using the supported categories. The archive automatically filters these values and loads nine projects at a time.
 - Set `image` to a screenshot path under `/images/` and add an `imageAlt` description. A screenshot takes priority over the illustrative `cover` photo.
 - Add `githubUrl` and `liveDemo` only when a public HTTPS address is available.
 - Add published articles with a title, URL (`url`) and date to `articles` to show the Engineering Journal.

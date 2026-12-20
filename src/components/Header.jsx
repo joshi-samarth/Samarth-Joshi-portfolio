@@ -11,7 +11,7 @@ export default function Header() {
   const nav = useRef(null)
   const location = useLocation()
   const { active, compact } = useActiveSection(location.pathname)
-  const current = location.pathname.startsWith('/projects/') ? 'projects' : active
+  const current = location.pathname === '/projects' || location.pathname.startsWith('/projects/') ? 'projects' : active
   useNavIndicator(nav, current)
   useEffect(() => setOpen(false), [location])
   return <header className={compact ? 'compact' : ''} onKeyDown={e => {

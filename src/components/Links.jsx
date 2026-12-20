@@ -14,7 +14,7 @@ export function ExternalLink({ href, children }) {
   if (!href || !/^https:\/\/[^/\s]+/.test(href)) return null
   const hostname = new URL(href).hostname.replace(/^www\./, '')
   const brand = brands[hostname] || (hostname.endsWith('.vercel.app') ? 'Vercel' : 'Website')
-  return <a className="link" href={href}>
+  return <a className="link" href={href} target="_blank" rel="noopener noreferrer">
     <BrandIcon name={brand} />{children}<FiArrowUpRight className="arrow" aria-hidden />
   </a>
 }
