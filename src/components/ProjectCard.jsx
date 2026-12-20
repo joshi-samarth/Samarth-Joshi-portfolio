@@ -18,10 +18,10 @@ export function ProjectLinks({ project }) {
 export default function ProjectCard({ project, index }) {
   const path = '/projects/' + project.id
   return <article className="project">
-    <Link className="preview" to={path} tabIndex={-1} aria-label={project.title + ' case study'}>
+    <Link className="preview" data-reveal="image" to={path} tabIndex={-1} aria-label={project.title + ' case study'}>
       <ProjectImage project={project} eager={index === 0} />
     </Link>
-    <div>
+    <div className="project-copy" data-reveal="stagger">
       <p className="label">{String(index + 1).padStart(2, '0')} &nbsp; / &nbsp; {project.category}</p>
       <h3>{project.title}</h3>
       <p>{project.description}</p>

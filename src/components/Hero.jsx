@@ -4,7 +4,7 @@ import { personalInfo } from '../data/data'
 import { Profiles } from './Links'
 
 export default function Hero() {
-  return <section id="home" className="hero">
+  return <section id="home" className="hero" data-reveal="hero">
     <div className="wrap hero-grid">
       <div className="intro">
         <p className="eyebrow">{personalInfo.role}</p>
@@ -24,7 +24,12 @@ export default function Hero() {
                 d={`M 800 ${40+i*11} C 600 ${-40+i*16} 628 ${333+i*7} 365 ${306+i*6} S ${135-i*4} ${120+i*12} 3 ${390+i*4}`} />
             )}
           </svg>
-          <img src={personalInfo.profileImage} width="640" height="640" alt={personalInfo.name} fetchPriority="high" />
+          <div className="portrait-frame">
+            <img src={personalInfo.profileImage} width="640" height="640" alt={personalInfo.name} fetchPriority="high" />
+            <svg className="copper-trace" aria-hidden="true">
+              <rect width="100%" height="100%" pathLength="1" />
+            </svg>
+          </div>
         </div>
         <figcaption><FiMapPin aria-hidden />{personalInfo.location}</figcaption>
       </figure>

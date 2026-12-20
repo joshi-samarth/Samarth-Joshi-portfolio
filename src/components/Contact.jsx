@@ -21,16 +21,17 @@ export default function Contact() {
   }
 
   return <section id="contact" tabIndex={-1} className="wrap section split">
-    <h2>Get in touch<span>.</span></h2>
-    <div>
+    <h2 data-reveal="text">Get in touch<span>.</span></h2>
+    <div data-reveal="stagger">
       <p>I’m open to internships and software engineering roles.</p>
       <a className="link email" href={'mailto:' + personalInfo.email}><span ref={address}>{personalInfo.email}</span><FiArrowUpRight className="arrow" /></a>
       <div className="actions">
-        <button className="button" onClick={copyEmail} aria-live="polite">
-          {status === 'Copied' ? <FiCheck /> : <FiCopy />} {status || 'Copy email'}
+        <button className="button copy" onClick={copyEmail}>
+          {status === 'Copied' ? <FiCheck /> : <FiCopy />} Copy email
         </button>
         <a href={'tel:' + personalInfo.phone.replaceAll(' ', '')}>{personalInfo.phone}</a>
       </div>
+      <div role="status" className="copy-status">{status && <span>{status}</span>}</div>
       <Profiles />
     </div>
   </section>

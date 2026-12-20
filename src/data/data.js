@@ -120,7 +120,11 @@ export const internshipData = [{
   duration: 'Feb – Apr 2026',
   location: 'Pune, India',
   certificateUrl: 'https://drive.google.com/file/d/1Xpm9pCiiomeZat9AstV2WdcZlE3NEqDo/view?usp=sharing',
-  description: 'I automated S3 lifecycle tasks with Python, Lambda and EventBridge and built a React dashboard to track usage and costs. I worked in sprints, reviewed feedback on GitHub and deployed the application on AWS and Vercel.',
+  contributions: [
+    'Automated S3 lifecycle tasks with Python, Lambda and EventBridge.',
+    'Built a React dashboard to track storage usage and costs.',
+    'Worked in sprints, reviewed feedback on GitHub and deployed the application on AWS and Vercel.',
+  ],
 }]
 
 export const skillsData = [

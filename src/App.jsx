@@ -12,6 +12,7 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 import { articles } from './data/data'
 import { ExternalLink } from './components/Links'
+import { useReveals } from './hooks/useReveals'
 
 function Home() {
   return <>
@@ -20,8 +21,8 @@ function Home() {
     <InternshipTimeline />
     <Skills />
     {articles.length > 0 && <section className="section wrap" id="journal" tabIndex={-1}>
-      <h2>Engineering Journal</h2>
-      {articles.map(article => <div className="row" key={article.url}>
+      <h2 data-reveal="text">Engineering Journal</h2>
+      {articles.map(article => <div className="row" key={article.url} data-reveal="up">
         <span>{article.date}</span><ExternalLink href={article.url}>{article.title}</ExternalLink>
       </div>)}
     </section>}
@@ -33,6 +34,7 @@ function Home() {
 
 function Page() {
   const location = useLocation()
+  useReveals(location.pathname)
   useLayoutEffect(() => {
     const id = location.hash.slice(1)
     const anchor = document.getElementById(id === 'internship' ? 'experience' : id)
@@ -48,16 +50,6 @@ function Page() {
   useLayoutEffect(() => {
     const title = document.querySelector('h1')?.textContent
     document.title = location.pathname === '/' ? 'Samarth Joshi | Software Engineer' : title + ' | Samarth Joshi'
-    if (!window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue
-        entry.target.classList.add('enter')
-        observer.unobserve(entry.target)
-      }
-    })
-    document.querySelectorAll('.project, .row, .split, .section-heading').forEach(element => observer.observe(element))
-    return () => observer.disconnect()
   }, [location.pathname])
 
   return <>

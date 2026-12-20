@@ -11,13 +11,13 @@ export default function CaseStudy() {
   const back = <Link to="/#projects" className="link"><FiArrowLeft /> Selected Work</Link>
   if (!project) return <div className="wrap section"><h1>Project not found</h1>{back}</div>
 
-  return <article className="wrap study">
+  return <article key={slug} className="wrap study">
     {back}
     <p className="eyebrow">{project.category}{project.duration && ' / ' + project.duration}</p>
     <h1>{project.title}</h1>
     <p className="lead">{project.description}</p>
     <div className="project-links"><ProjectLinks project={project} /></div>
-    <div className="preview"><ProjectImage project={project} eager /></div>
+    <div className="preview" data-reveal="image"><ProjectImage project={project} eager /></div>
     <TechStack items={project.technologies} />
     {[
       ['Problem', project.problem],
@@ -27,7 +27,7 @@ export default function CaseStudy() {
       ['Technical decisions', project.decision],
       ['Challenges', project.challenge],
       ['Deployment', project.deployment],
-    ].map(([name, value]) => <section className="row" key={name}>
+    ].map(([name, value]) => <section className="row" data-reveal="up" key={name}>
       <h2>{name}</h2>
       {Array.isArray(value) ? <dl>{value.map(([term, definition]) => <div key={term}>
         <dt>{term}</dt><dd>{definition}</dd>
