@@ -1,11 +1,9 @@
 import { skillsData } from '../data/data'
 import { Profiles } from './Links'
 import { TechStack } from './BrandIcon'
-import { usePointerMotion } from '../hooks/usePointerMotion'
 
 function SkillGroup({ group, skills, index }) {
-  const pointer = usePointerMotion()
-  return <div ref={pointer} className="skill-group" data-reveal="side" style={{ '--step': Math.min(index, 3) }}>
+  return <div className="skill-group" data-reveal="side" style={{ '--step': Math.min(index, 3) }}>
     <dt>{group}</dt>
     <dd><TechStack items={skills} /></dd>
   </div>
