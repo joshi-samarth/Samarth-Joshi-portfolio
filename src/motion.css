@@ -127,8 +127,6 @@ body:has(dialog[open]) { overflow: hidden; }
 .stack li:hover { border-color: var(--copper); }
 #skills .stack li { border-radius: 3px; }
 #skills .stack li:hover {
-  background: color-mix(in srgb, var(--copper) 10%, transparent);
-  box-shadow: 0 0 0 5px color-mix(in srgb, var(--copper) 10%, transparent);
   color: var(--ink);
 }
 .button:focus-visible { border-color: var(--accent); }
