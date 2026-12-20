@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { FiArrowRight } from 'react-icons/fi'
 import { ExternalLink } from './Links'
 import { TechStack } from './BrandIcon'
+import { usePointerMotion } from '../hooks/usePointerMotion'
 
 export function ProjectImage({ project, eager }) {
   return <img src={project.image || project.cover} alt={project.image ? project.imageAlt : ''}
@@ -17,7 +18,8 @@ export function ProjectLinks({ project }) {
 
 export default function ProjectCard({ project, index }) {
   const path = '/projects/' + project.id
-  return <article className="project">
+  const tilt = usePointerMotion()
+  return <article ref={tilt} className="project tilt-project">
     <Link className="preview" data-reveal="image" to={path} tabIndex={-1} aria-label={project.title + ' case study'}>
       <ProjectImage project={project} eager={index === 0} />
     </Link>

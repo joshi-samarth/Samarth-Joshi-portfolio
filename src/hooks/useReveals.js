@@ -1,43 +1,16 @@
 import { useLayoutEffect } from 'react'
 
-// Remains stable across case study visits within the same document.
-const counted = new Set()
-
-function countScore(node) {
-  const final = node.textContent
-  if (counted.has(final)) return
-  counted.add(final)
-  const value = parseFloat(final)
-  let frame
-  const start = performance.now()
-  function tick(time) {
-    const t = Math.min(1, Math.max(0, (time - start) / 850))
-    if (t === 1) {
-      node.textContent = final
-      return
-    }
-    node.textContent = final.replace(/[\d.]+/, (value * (1 - (1 - t) ** 3)).toFixed(2))
-    frame = requestAnimationFrame(tick)
-  }
-  tick(start)
-  return () => {
-    cancelAnimationFrame(frame)
-    node.textContent = final
-  }
-}
-
 // Only add the entrance class once an element is in view. The default is always readable.
 export function useReveals(pathname) {
   useLayoutEffect(() => {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
     if (reduced.matches || !window.IntersectionObserver) return
 
-    const running = new Map()
+    const running = new Set()
     const observer = new IntersectionObserver(entries => {
       for (const { target, isIntersecting } of entries) {
         if (!isIntersecting) {
           if (running.has(target)) {
-            running.get(target)?.()
             target.classList.remove('entered')
             running.delete(target)
             observer.unobserve(target)
@@ -46,8 +19,7 @@ export function useReveals(pathname) {
         }
         if (running.has(target)) continue
         target.classList.add('entered')
-        const stop = target.hasAttribute('data-score') ? countScore(target) : undefined
-        running.set(target, stop)
+        running.add(target)
       }
     }, { rootMargin: '0px 0px -4% 0px' })
 
@@ -55,13 +27,12 @@ export function useReveals(pathname) {
     const hero = document.querySelector('[data-reveal="hero"]')
     if (hero) {
       hero.classList.add('entered')
-      running.set(hero, undefined)
+      running.add(hero)
     }
-    document.querySelectorAll('[data-reveal], [data-score]').forEach(el => observer.observe(el))
+    document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el))
     function stopAll() {
       observer.disconnect()
-      running.forEach((stop, target) => {
-        stop?.()
+      running.forEach(target => {
         target.classList.remove('entered')
       })
       running.clear()

@@ -20,10 +20,10 @@ export default function Contact() {
     timer.current = setTimeout(() => setStatus(''), 3000)
   }
 
-  return <section id="contact" tabIndex={-1} className="wrap section split">
-    <h2 data-reveal="text">Get in touch<span>.</span></h2>
+  return <section id="contact" tabIndex={-1} className="wrap section split" data-ambient>
+    <h2 data-reveal="text">Get in <span className="shimmer">touch</span><span>.</span></h2>
     <div data-reveal="stagger">
-      <p>I’m open to internships and software engineering roles.</p>
+      <p><span className="availability-dot" aria-hidden="true" />I’m open to internships and software engineering roles.</p>
       <a className="link email" href={'mailto:' + personalInfo.email}><span ref={address}>{personalInfo.email}</span><FiArrowUpRight className="arrow" /></a>
       <div className="actions">
         <button className="button copy" onClick={copyEmail}>

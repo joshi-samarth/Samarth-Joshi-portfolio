@@ -23,6 +23,7 @@ export function useActiveSection(pathname) {
     function update() {
       const y = window.scrollY
       setCompact(y > 32)
+      document.documentElement.toggleAttribute('data-scrolled', y > window.innerHeight * .6)
       const current = positions.find(item => item.top <= y + 110)
       setActive(y >= bottom && sections.length ? 'contact' : current?.id)
     }

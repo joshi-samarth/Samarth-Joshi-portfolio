@@ -21,7 +21,7 @@ export const profiles = [
 export const articles = []
 
 export const navLinks = [
-  ['projects', 'Work'], ['experience', 'Experience'], ['skills', 'Toolbox'],
+  ['home', 'Home'], ['projects', 'Work'], ['experience', 'Experience'], ['skills', 'Skills'],
   ...(articles.length ? [['journal', 'Journal']] : []),
   ['about', 'About'], ['contact', 'Contact'],
 ]

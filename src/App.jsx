@@ -13,10 +13,14 @@ import Footer from './components/Footer'
 import { articles } from './data/data'
 import { ExternalLink } from './components/Links'
 import { useReveals } from './hooks/useReveals'
+import { useAmbientMotion } from './hooks/useAmbientMotion'
+import { TechnologyMarquee } from './components/AmbientMotion'
+import { FiArrowUp } from 'react-icons/fi'
 
 function Home() {
   return <>
     <Hero />
+    <TechnologyMarquee />
     <Projects />
     <InternshipTimeline />
     <Skills />
@@ -35,6 +39,7 @@ function Home() {
 function Page() {
   const location = useLocation()
   useReveals(location.pathname)
+  useAmbientMotion(location.pathname)
   useLayoutEffect(() => {
     const id = location.hash.slice(1)
     const anchor = document.getElementById(id === 'internship' ? 'experience' : id)
@@ -63,6 +68,7 @@ function Page() {
       </Routes>
     </main>
     <Footer />
+    <a className="back-top" href="#main" aria-label="Back to top"><FiArrowUp /></a>
   </>
 }
 
