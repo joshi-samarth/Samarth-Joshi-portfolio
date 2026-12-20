@@ -197,13 +197,13 @@ h1 .shimmer, h2 .shimmer { color: var(--accent); }
   .back-top:hover { translate: 0 -3px; }
 
   @supports (animation-timeline: view()) {
-    #experience .timeline { view-timeline-name: --job; view-timeline-axis: block; }
-    #experience .timeline::before {
+    :is(#experience, #education) .timeline { view-timeline-name: --job; view-timeline-axis: block; }
+    :is(#experience, #education) .timeline::before {
       animation: timeline-reveal linear both;
       animation-timeline: --job;
       animation-range: entry 5% cover 70%;
     }
-    #experience .timeline::after {
+    :is(#experience, #education) .timeline::after {
       animation: scale-in linear both;
       animation-timeline: --job;
       animation-range: entry 0% entry 25%;
