@@ -1,413 +1,139 @@
-// Professional Portfolio Data Configuration
-// Minimal, Professional, Human-Designed Developer Portfolio Data
-
-import {
-    SiHtml5,
-    SiCss3,
-    SiJavascript,
-    SiReact,
-    SiNodedotjs,
-    SiExpress,
-    SiSpring,
-    SiSpringboot,
-    SiPython,
-    SiMysql,
-    SiMongodb,
-    SiPostgresql,
-    SiTailwindcss,
-    SiFirebase,
-    SiGit,
-    SiGithub,
-    SiLinkedin,
-    SiLeetcode,
-    SiCodechef,
-    SiDocker,
-    SiPostman,
-    SiLinux,
-    SiCplusplus,
-    SiTypescript,
-    SiRedis,
-    SiInstagram,
-    SiSequelize,
-    SiJsonwebtokens,
-    SiAwslambda,
-    SiAmazon,
-    SiAmazondynamodb,
-    SiAmazonapigateway,
-    SiOpenjdk,
-    SiCloudinary
-} from 'react-icons/si';
-
-import { VscVscode } from 'react-icons/vsc';
-import {
-    FaEnvelope,
-    FaPhone,
-    FaMapMarkerAlt,
-    FaCode,
-    FaDatabase,
-    FaNetworkWired,
-    FaMicrochip,
-    FaCogs,
-    FaProjectDiagram,
-    FaCloud,
-    FaServer,
-    FaTerminal
-} from 'react-icons/fa';
-
-import { MdMemory, MdAccountTree, MdCloudQueue } from 'react-icons/md';
-
 export const personalInfo = {
-    name: "Samarth Vishnu Joshi",
-    shortName: "Samarth Joshi",
-    role: "Software Developer | Full Stack Developer | Problem Solver",
-    heroIntro: "I am a passionate software developer with a strong foundation in programming, full-stack development, databases, and problem solving. I enjoy building practical applications and continuously improving my technical skills.",
-    email: "Samarthjoshi.pict@gmail.com",
-    phone: "9356804972",
-    location: "Pune, Maharashtra, INDIA",
-    profileImage: "/profile.webp",
-    resumeUrl: "https://drive.google.com/file/d/1NYCDJkZt13BAg6sArdT6Thi7GvmLVwT6/view?usp=sharing",
-
-    // Coding & Professional Profiles
-    profiles: {
-        github: {
-            name: "GitHub",
-            url: "https://github.com/joshi-samarth",
-            username: "@github-handle",
-            icon: SiGithub,
-            description: "Open source repositories, personal projects, and active code commits",
-            badge: "Repositories",
-            brandColor: "#181717"
-        },
-        linkedin: {
-            name: "LinkedIn",
-            url: "https://www.linkedin.com/in/joshisamarth/",
-            username: "in/linkedin-profile",
-            icon: SiLinkedin,
-            description: "Professional network, work experience, and recommendations",
-            badge: "Professional",
-            brandColor: "#0A66C2"
-        },
-        leetcode: {
-            name: "LeetCode",
-            url: "https://leetcode.com/u/Samarth_Vishnu_Joshi/",
-            username: "leetcode.com/user",
-            icon: SiLeetcode,
-            description: "Data structures, algorithmic problem solving, and contest ratings",
-            badge: "DSA & Problem Solving",
-            brandColor: "#FFA116"
-        },
-        codechef: {
-            name: "CodeChef",
-            url: "https://www.codechef.com/users/team_craft_80",
-            username: "codechef.com/users",
-            icon: SiCodechef,
-            description: "Competitive programming contests, division rankings, and algorithmic challenges",
-            badge: "Competitive Coding",
-            brandColor: "#5B4638"
-        }
-        // instagram: {
-        //     name: "Instagram",
-        //     url: "[YOUR_INSTAGRAM_URL]",
-        //     username: "@instagram-handle",
-        //     icon: SiInstagram,
-        //     description: "Tech community updates, personal projects, and developer highlights",
-        //     badge: "Social",
-        //     brandColor: "#E4405F"
-        // }
-    }
-};
-
-export const aboutMe = {
-    summary: "I am a software developer passionate about building reliable, maintainable, and scalable software solutions. My approach emphasizes clean code architecture, data structures & algorithmic efficiency, normalized database design, and practical software engineering.",
-    pillars: [
-        {
-            title: "Software Development",
-            desc: "Designing clean, maintainable code structures using modern software design principles."
-        },
-        {
-            title: "Full-Stack Development",
-            desc: "Building complete web platforms with responsive user interfaces and modular REST APIs."
-        },
-        {
-            title: "Problem Solving & DSA",
-            desc: "Applying algorithmic logic, optimized data structures, and computational complexity analysis."
-        },
-        {
-            title: "Database Engineering",
-            desc: "Structuring relational schemas (MySQL, PostgreSQL) and document stores (MongoDB)."
-        },
-        {
-            title: "Real-World Systems",
-            desc: "Translating functional requirements into production-ready web platforms."
-        },
-        {
-            title: "Continuous Learning",
-            desc: "Keeping pace with modern frameworks, developer tools, and industry best practices."
-        }
-    ]
-};
-
-// Education - Vertical Timeline
-export const educationData = [
-    {
-        id: "edu-1",
-        degree: "Bachelor of Engineering (B.E.)",
-        institution: "SCTR'S Pune Institute of Computer Technology",
-        branch: "Information Technology",
-        duration: "2024 – 2027",
-        score: "CGPA: 9.51 ",
-        location: "Pune, Maharashtra",
-        description: "Pursuing rigorous academic coursework in computer science fundamentals, algorithm design, software development, and systems engineering.",
-        highlights: [
-            "Relevant Coursework: Data Structures & Algorithms, DBMS, Operating Systems, Computer Networks, OOP",
-            "Active participant in technical coding clubs and competitive programming contests"
-        ]
-    },
-    {
-        id: "edu-2",
-        degree: "Diploma",
-        institution: "Government Polytechnic College Dharashiv",
-        branch: "Computer Engineering",
-        duration: "2021 – 2024",
-        score: "Percentage: 94.34%",
-        location: "Dharashiv, Maharashtra",
-        description: "Completed higher secondary education with strong focus on mathematics, analytical logic, and foundational programming.",
-        highlights: [
-            "Strong foundation in Calculus, Linear Algebra, and Problem Solving"
-        ]
-    },
-    {
-        id: "edu-3",
-        degree: "10th",
-        institution: "Shripatrao Bhosale highschool Dharashiv",
-        duration: "2020 – 2021",
-        score: "Percentage: 95.80%",
-        location: "Dharashiv, Maharashtra",
-        description: "Completed higher secondary education with strong focus on mathematics, analytical logic, and foundational programming.",
-        highlights: [
-            "Strong foundation in Calculus, Linear Algebra, and Problem Solving"
-        ]
-    }
-];
-
-// Internship / Experience - Vertical Timeline (Identical Timeline System as Education)
-export const internshipData = [
-    {
-        id: "intern-1",
-        company: "AWS Student Builder Group – PICT",
-        role: "Project Contributor (Intern)",
-        duration: "February 2026 – April 2026",
-        location: "Pune, Maharashtra",
-        certificateUrl: "https://drive.google.com/file/d/1Xpm9pCiiomeZat9AstV2WdcZlE3NEqDo/view?usp=sharing",
-        certificateTitle: "AWS Student Builder Internship Certificate",
-        technologies: [
-            { name: "AWS Lambda", icon: SiAwslambda, brandColor: "#FF9900" },
-            { name: "EventBridge", icon: SiAmazon, brandColor: "#FF9900" },
-            { name: "DynamoDB", icon: SiAmazondynamodb, brandColor: "#4053D6" },
-            { name: "Python", icon: SiPython, brandColor: "#3776AB" },
-            { name: "React.js", icon: SiReact, brandColor: "#61DAFB" }
-        ],
-        achievements: [
-            "Designed and developed a serverless full-stack cloud application automating Amazon S3 storage lifecycle management using event-driven backend workflows.",
-            "Built a React-based monitoring dashboard consuming REST APIs for real-time storage analytics and cost optimisation.",
-            "Worked in sprint-based Agile cycles, raising pull requests on GitHub and incorporating code review feedback.",
-            "Deployed the application on AWS and Vercel following cloud security and serverless architecture best practices."
-        ]
-    }
-];
-
-// Certificates & Credentials
-export const certificatesData = [
-    {
-        id: "cert-1",
-        title: "AWS Student Builder Internship Certificate",
-        issuer: "AWS Student Builder Group – PICT",
-        issueDate: "April 2026",
-        certificateUrl: "https://drive.google.com/file/d/1Xpm9pCiiomeZat9AstV2WdcZlE3NEqDo/view?usp=sharing",
-        description: "Certified completion of cloud serverless development, AWS infrastructure automation, and full-stack integration.",
-        tags: ["AWS", "Serverless", "React.js", "Python"]
-    }
-];
-
-// Projects - Most Important Showcase Section
-export const projectsData = [
-    {
-    id: "project-1",
-    title: "AWS S3 Storage Lifecycle Management",
-    description:
-        "Serverless full-stack cloud application that automates Amazon S3 storage lifecycle management using event-driven workflows and provides real-time storage analytics.",
-    technologies: [
-        { name: "AWS Lambda", icon: SiAwslambda, brandColor: "#FF9900" },
-        { name: "EventBridge", icon: SiAmazon, brandColor: "#FF9900" },
-        { name: "CloudTrail", icon: SiAmazon, brandColor: "#FF9900" },
-        { name: "DynamoDB", icon: SiAmazondynamodb, brandColor: "#4053D6" },
-        { name: "API Gateway", icon: SiAmazonapigateway, brandColor: "#FF4F8B" },
-        { name: "Python", icon: SiPython, brandColor: "#3776AB" },
-        { name: "React.js", icon: SiReact, brandColor: "#61DAFB" }
-    ],
-    achievements: [
-        "Automated Amazon S3 storage lifecycle management through event-driven serverless workflows.",
-        "Built a React monitoring dashboard consuming REST APIs for real-time storage analytics and cost optimisation.",
-        "Implemented cloud workflows using AWS Lambda, EventBridge, CloudTrail, DynamoDB, and API Gateway.",
-        "Collaborated in Agile sprints using GitHub pull requests and peer code reviews.",
-        "Deployed the application on AWS and Vercel following serverless architecture and cloud security practices."
-    ],
-    duration: "February 2026 – April 2026",
-    liveDemo: "[LIVE DEMO URL]"
-},
-
-{
-    id: "project-2",
-    title: "FindMyShot",
-    description:
-        "AI-powered photo finder that enables users to locate their photos from large image collections using face recognition.",
-    technologies: [
-        { name: "Spring Boot", icon: SiSpringboot, brandColor: "#6DB33F" },
-        { name: "Java", icon: SiOpenjdk, brandColor: "#ED8B00" },
-        { name: "DJL / ONNX Runtime", icon: SiPython, brandColor: "#3776AB" },
-        { name: "React.js", icon: SiReact, brandColor: "#61DAFB" },
-        { name: "MongoDB", icon: SiMongodb, brandColor: "#47A248" },
-        { name: "Cloudinary", icon: SiCloudinary, brandColor: "#3448C5" }
-    ],
-    achievements: [
-        "Built a full-stack AI-powered application for locating user photos from large albums using face recognition.",
-        "Engineered REST APIs with Spring Boot and Java with asynchronous processing for scalable image operations.",
-        "Developed a React.js frontend and integrated Cloudinary CDN for scalable image storage and retrieval.",
-        "Integrated DJL and ONNX Runtime for AI-based face recognition workflows."
-    ],
-    liveDemo: "[LIVE DEMO URL]"
-},
-
-{
-    id: "project-3",
-    title: "HackNest",
-    description:
-        "Full-stack hackathon team formation and collaboration platform for discovering hackathons, building teams, and recruiting members.",
-    duration: "May 2026 – July 2026",
-    technologies: [
-        { name: "Spring Boot", icon: SiSpringboot, brandColor: "#6DB33F" },
-        { name: "MongoDB", icon: SiMongodb, brandColor: "#47A248" },
-        { name: "JWT", icon: SiJsonwebtokens, brandColor: "#000000" },
-        { name: "React.js", icon: SiReact, brandColor: "#61DAFB" }
-    ],
-    achievements: [
-        "Developed a full-stack platform for discovering hackathons, forming teams, and recruiting members.",
-        "Built REST APIs using Spring Boot and MongoDB with JWT-based authentication.",
-        "Developed a responsive React.js frontend with search, recommendations, applications, and invitations.",
-        "Implemented ratings and analytics features to improve team discovery and collaboration."
-    ],
-    liveDemo: "[LIVE DEMO URL]"
+  name: 'Samarth Vishnu Joshi',
+  shortName: 'Samarth Joshi',
+  role: 'Software Engineer',
+  heroIntro: 'I build full-stack web applications with Java and React and automate cloud workflows on AWS.',
+  profileImage: '/profile.webp',
+  location: 'Pune, India',
+  email: 'samarthjoshi.pict@gmail.com',
+  phone: '+91 93568 04972',
+  resumeUrl: '/S24IT023_SamarthJoshi_Resume.pdf',
 }
-];
 
-// Skills / Visual Tech Stack (Grouped Categories with Simple Icons)
-export const skillsData = {
-    frontend: {
-        title: "Frontend",
-        description: "Responsive, modular, and accessible user interface development",
-        items: [
-            { name: "HTML5", icon: SiHtml5, brandColor: "#E34F26" },
-            { name: "CSS3", icon: SiCss3, brandColor: "#1572B6" },
-            { name: "JavaScript", icon: SiJavascript, brandColor: "#F7DF1E" },
-            { name: "React.js", icon: SiReact, brandColor: "#61DAFB" }
-        ]
-    },
-    backend: {
-        title: "Backend",
-        description: "Server architecture, microservices, and REST API engineering",
-        items: [
-            { name: "Node.js", icon: SiNodedotjs, brandColor: "#339933" },
-            { name: "Express.js", icon: SiExpress, brandColor: "#000000" },
-            { name: "Java", icon: FaTerminal, brandColor: "#007396" },
-            { name: "Spring", icon: SiSpring, brandColor: "#6DB33F" },
-            { name: "Spring Boot", icon: SiSpringboot, brandColor: "#6DB33F" },
-            { name: "Python", icon: SiPython, brandColor: "#3776AB" }
-        ]
-    },
-    databases: {
-        title: "Databases",
-        description: "Relational schema design, query structure, and NoSQL stores",
-        items: [
-            { name: "MySQL", icon: SiMysql, brandColor: "#4479A1" },
-            { name: "MongoDB", icon: SiMongodb, brandColor: "#47A248" },
-            { name: "PostgreSQL", icon: SiPostgresql, brandColor: "#4169E1" }
-        ]
-    },
-    programmingLanguages: {
-        title: "Programming Languages",
-        description: "Core languages for systems, algorithms, and application software",
-        items: [
-            { name: "Java", icon: FaTerminal, brandColor: "#007396" },
-            { name: "JavaScript", icon: SiJavascript, brandColor: "#F7DF1E" },
-            { name: "Python", icon: SiPython, brandColor: "#3776AB" }
-        ]
-    },
-    tools: {
-        title: "Tools & Platforms",
-        description: "Version control, containers, API testing, and code environments",
-        items: [
-            { name: "Git", icon: SiGit, brandColor: "#F05032" },
-            { name: "GitHub", icon: SiGithub, brandColor: "#181717" },
-            { name: "Docker", icon: SiDocker, brandColor: "#2496ED" },
-            { name: "Postman", icon: SiPostman, brandColor: "#FF6C37" },
-            { name: "Linux", icon: SiLinux, brandColor: "#FCC624" },
-            { name: "VS Code", icon: VscVscode, brandColor: "#007ACC" }
-        ]
-    }
-};
+export const profiles = [
+  { name: 'GitHub', group: 'social', url: 'https://github.com/joshi-samarth' },
+  { name: 'LinkedIn', group: 'social', url: 'https://www.linkedin.com/in/joshisamarth/' },
+  { name: 'LeetCode', group: 'coding', url: 'https://leetcode.com/u/Samarth_Vishnu_Joshi/' },
+  { name: 'CodeChef', group: 'coding', url: 'https://www.codechef.com/users/team_craft_80' },
+]
 
-// Core Computer Science Fundamentals - Clean Outline Icons
-export const coreCsSubjects = [
-    {
-        id: "dsa",
-        title: "Data Structures & Algorithms",
-        shortDesc: "Arrays, Linked Lists, Trees, Graphs, Dynamic Programming, Time & Space Complexity Analysis.",
-        icon: MdAccountTree
-    },
-    {
-        id: "oop",
-        title: "Object-Oriented Programming",
-        shortDesc: "Encapsulation, Inheritance, Polymorphism, Abstraction, SOLID Design Principles.",
-        icon: FaCode
-    },
-    {
-        id: "dbms",
-        title: "Database Management Systems",
-        shortDesc: "Relational Schemas, Normalization (1NF–BCNF), ACID Transactions, Indexing, SQL Queries.",
-        icon: FaDatabase
-    },
-    {
-        id: "os",
-        title: "Operating Systems",
-        shortDesc: "Processes & Threads, CPU Scheduling, Memory Management, Concurrency, Deadlocks.",
-        icon: MdMemory
-    },
-    {
-        id: "cn",
-        title: "Computer Networks",
-        shortDesc: "OSI & TCP/IP Layers, DNS, HTTP/HTTPS Protocol, Routing, Socket Programming.",
-        icon: FaNetworkWired
-    },
-    {
-        id: "se",
-        title: "Software Engineering",
-        shortDesc: "SDLC Lifecycles, Agile/Scrum Methodologies, Version Control, Testing Strategies.",
-        icon: FaCogs
-    },
-    {
-        id: "cloud",
-        title: "Cloud Computing",
-        shortDesc: "Cloud Service Models (IaaS, PaaS, SaaS), Virtualization, Scalable Infrastructure.",
-        icon: MdCloudQueue
-    }
-];
+// Add published articles as { title, url, date }.
+export const articles = []
 
 export const navLinks = [
-    { name: 'Home', href: 'home' },
-    { name: 'About', href: 'about' },
-    { name: 'Education', href: 'education' },
-    { name: 'Internship', href: 'internship' },
-    { name: 'Projects', href: 'projects' },
-    { name: 'Skills', href: 'skills' },
-    { name: 'Contact', href: 'contact' }
-];
+  ['projects', 'Work'], ['experience', 'Experience'], ['skills', 'Toolbox'],
+  ...(articles.length ? [['journal', 'Journal']] : []),
+  ['about', 'About'], ['contact', 'Contact'],
+]
+
+// Optional project fields: image (local screenshot path), imageAlt, githubUrl, liveDemo.
+export const projectsData = [
+  {
+    id: 'lodge-booking',
+    title: 'Lodge Booking',
+    category: 'Booking platform',
+    description: 'A reservation system for Green Valley Sanctuary Lodge, from room availability and payments to front desk operations.',
+    image: '/images/lodge.jpg',
+    imageAlt: 'Green Valley Sanctuary Lodge website showing the date and guest search above available rooms',
+    githubUrl: 'https://github.com/joshi-samarth/lodge-booking',
+    liveDemo: 'https://lodge-booking-qkq3.vercel.app/',
+    technologies: ['React', 'Node.js', 'PostgreSQL', 'TypeScript', 'Express', 'Prisma', 'Razorpay'],
+    problem: 'Online guests and front desk staff book from the same set of rooms. A room that looks free during a search might already be reserved by the time a guest checks out.',
+    solution: 'Guests search by date and group size, compare rooms and make a reservation. Staff can manage stays and mark rooms unavailable for maintenance against the same inventory.',
+    architecture: [
+      ['React and TypeScript', 'The booking interface uses TanStack Query to retrieve data from the API.'],
+      ['Node.js and Express', 'Separate services handle availability, reservations, payments and front desk operations.'],
+      ['Prisma and PostgreSQL', 'Transactions coordinate changes to room inventory, bookings and maintenance blocks.'],
+    ],
+    contribution: 'I built the room search and booking flow and connected it to the backend services that track reservations, payments and room availability.',
+    decision: 'The availability check includes the arrival date and excludes the departure date. A room can have a new arrival on the day another guest checks out.',
+    challenge: 'A walk-in booking can compete with an online reservation. The front desk service locks the room row inside a database transaction and checks for conflicting bookings and maintenance blocks before allocating it.',
+    deployment: 'The public React site runs on Vercel. The Express API uses PostgreSQL for persistent booking and room data.',
+  },
+  {
+    id: 'findmyshot',
+    cover: '/images/camera.jpg',
+    title: 'FindMyShot',
+    category: 'Face recognition',
+    description: 'Find your photos in a shared event album without scrolling through every shot.',
+    technologies: ['Spring Boot', 'React', 'ONNX Runtime', 'Java', 'DJL', 'MongoDB', 'Cloudinary'],
+    problem: 'After an event, everyone gets the same album. Finding the few photos you appear in means scanning the entire collection, and every guest repeats that work.',
+    solution: 'FindMyShot uses face recognition to narrow the album down to matching photos. Guests can review those matches in a React interface.',
+    architecture: [
+      ['React', 'Displays the matching photos and communicates with a Java service over REST.'],
+      ['Spring Boot', 'Handles requests and runs image processing asynchronously.'],
+      ['DJL and ONNX Runtime', 'Deep Java Library integrates the recognition model with the Java application. ONNX Runtime runs the model.'],
+      ['MongoDB and Cloudinary', 'MongoDB holds application data. Cloudinary stores the original images and delivers them through its CDN.'],
+    ],
+    contribution: 'I built the React interface and Spring Boot endpoints, integrated the recognition pipeline and connected the application to Cloudinary for image storage and retrieval.',
+    decision: 'I kept inference in the Java application with DJL and ONNX Runtime. That lets the service invoke the model directly without a separate inference API.',
+    challenge: 'Processing a whole album can take much longer than serving a page. I moved image processing off the request thread so the API can handle other requests while recognition runs.',
+    deployment: 'Cloudinary hosts and serves the photos. The application also needs a React client, a Java runtime with the recognition model, and a MongoDB database.',
+  },
+  {
+    id: 'aws-storage-management',
+    cover: '/images/servers.jpg',
+    title: 'AWS Storage Management',
+    category: 'Cloud automation',
+    duration: 'February – April 2026',
+    description: 'Automated S3 lifecycle workflows and a dashboard for tracking storage usage and costs.',
+    technologies: ['AWS Lambda', 'Python', 'React', 'Amazon S3', 'EventBridge', 'CloudTrail', 'DynamoDB', 'API Gateway'],
+    problem: 'Managing S3 storage involves both acting on changes to objects and understanding how those changes affect storage costs. Manual checks leave gaps between the two.',
+    solution: 'The application responds to storage events automatically. A React dashboard gives users a live view of storage analytics so they can review usage and identify opportunities to reduce costs.',
+    architecture: [
+      ['CloudTrail and EventBridge', 'CloudTrail records AWS activity. EventBridge routes matching events to Lambda.'],
+      ['AWS Lambda', 'Python functions run the S3 lifecycle logic in response to events.'],
+      ['DynamoDB', 'Persists data across individual function invocations.'],
+      ['API Gateway and React', 'The dashboard retrieves storage analytics through REST endpoints exposed by API Gateway.'],
+    ],
+    contribution: 'As a project contributor with the AWS Student Builder Group at PICT, I developed the serverless workflows and the monitoring dashboard. I submitted changes through GitHub pull requests and incorporated feedback during sprints.',
+    decision: 'Storage changes can happen at any time. EventBridge and Lambda let each matching event trigger work without keeping a dedicated application server running.',
+    challenge: 'Lifecycle tasks need to continue when nobody has the dashboard open. I separated event processing from the REST endpoints that the interface uses to read analytics.',
+    deployment: 'I deployed the serverless backend on AWS and the React frontend on Vercel. API Gateway connects the two environments.',
+  },
+  {
+    id: 'hacknest',
+    cover: '/images/team.jpg',
+    title: 'HackNest',
+    category: 'Team collaboration',
+    duration: 'May – July 2026',
+    description: 'A place to discover hackathons, apply to teams and invite the teammates you need.',
+    technologies: ['Spring Boot', 'MongoDB', 'React', 'JWT'],
+    problem: 'A hackathon participant needs to find a team with an opening. A team needs to find people who can fill it. A list of events alone leaves both sides searching elsewhere.',
+    solution: 'HackNest combines event search and recommendations with team applications and invitations. Ratings and analytics give participants more context when choosing a team.',
+    architecture: [
+      ['React', 'Presents search results, recommendations, applications and invitations in a responsive interface.'],
+      ['Spring Boot', 'REST endpoints support discovery, team formation and recruitment.'],
+      ['JWT', 'JSON Web Tokens identify the signed-in user on authenticated requests.'],
+      ['MongoDB', 'Stores the team and recruitment data used by the API.'],
+    ],
+    contribution: 'I built the Spring Boot API, integrated MongoDB and JWT authentication, and developed the React flows for search, recruitment, ratings and analytics.',
+    decision: 'I used a shared REST API for both sides of recruitment. Authenticated requests carry a token so the backend can identify the person applying or inviting someone.',
+    challenge: 'An application starts with a participant, while an invitation starts with a team. I gave each action its own flow so users can tell who initiated a request and what they need to do next.',
+    deployment: 'The React client connects to a Spring Boot service that needs MongoDB access and a JWT signing configuration. The frontend and API can be hosted separately.',
+  },
+]
+
+export const internshipData = [{
+  company: 'AWS Student Builder Group, PICT',
+  role: 'Project Contributor (Intern)',
+  duration: 'Feb – Apr 2026',
+  location: 'Pune, India',
+  certificateUrl: 'https://drive.google.com/file/d/1Xpm9pCiiomeZat9AstV2WdcZlE3NEqDo/view?usp=sharing',
+  description: 'I automated S3 lifecycle tasks with Python, Lambda and EventBridge and built a React dashboard to track usage and costs. I worked in sprints, reviewed feedback on GitHub and deployed the application on AWS and Vercel.',
+}]
+
+export const skillsData = [
+  ['Languages', ['Java', 'JavaScript', 'Python', 'C', 'C++']],
+  ['Frontend', ['React', 'HTML', 'CSS', 'Tailwind CSS']],
+  ['Backend', ['Spring Boot', 'Spring', 'Node.js', 'Express', 'REST APIs', 'JWT']],
+  ['Databases', ['MySQL', 'PostgreSQL', 'MongoDB', 'DynamoDB']],
+  ['Cloud & tools', ['AWS', 'Cloudinary', 'Docker', 'Git', 'GitHub', 'Linux', 'Postman', 'VS Code']],
+  ['CS fundamentals', ['Data structures and algorithms', 'Object-oriented programming', 'Database systems', 'Operating systems', 'Networks', 'Software engineering', 'Cloud computing']],
+]
+
+export const educationData = [
+  ['2024 – 2027', 'B.E. in Information Technology', 'Pune Institute of Computer Technology', '9.51 CGPA'],
+  ['2021 – 2024', 'Diploma in Computer Engineering', 'Government Polytechnic, Dharashiv', '94.34%'],
+  ['2020 – 2021', 'Class 10', 'Shripatrao Bhosale High School, Dharashiv', '95.80%'],
+]

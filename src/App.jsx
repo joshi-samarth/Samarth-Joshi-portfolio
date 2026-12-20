@@ -1,72 +1,79 @@
-import React from 'react';
-import { MotionConfig } from 'framer-motion';
-import Header from './components/Header';
-import Hero from './components/Hero';
-import About from './components/About';
-import EducationTimeline from './components/EducationTimeline';
-import InternshipTimeline from './components/InternshipTimeline';
-import Projects from './components/Projects';
-import Skills from './components/Skills';
-import CoreSubjects from './components/CoreSubjects';
-import CodingProfiles from './components/CodingProfiles';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
-import ScrollToTop from './components/ScrollToTop';
-import { usePageEffects, ScrollProgress, CursorGlow, TechMarquee } from './components/Effects';
+import { useLayoutEffect } from 'react'
+import { BrowserRouter, Link, Routes, Route, useLocation } from 'react-router-dom'
+import Header from './components/Header'
+import Hero from './components/Hero'
+import Projects from './components/Projects'
+import CaseStudy from './components/CaseStudy'
+import InternshipTimeline from './components/InternshipTimeline'
+import Skills from './components/Skills'
+import About from './components/About'
+import EducationTimeline from './components/EducationTimeline'
+import Contact from './components/Contact'
+import Footer from './components/Footer'
+import { articles } from './data/data'
+import { ExternalLink } from './components/Links'
 
-function App() {
-    usePageEffects();
-
-    return (
-        <MotionConfig reducedMotion="user">
-        <div className="min-h-screen bg-[#F7F3ED] dark:bg-[#0C0907] text-[#291C0E] dark:text-[#F7EDE2] antialiased selection:bg-[#6E473B] selection:text-[#F7F3ED] dark:selection:bg-[#FF7A45] dark:selection:text-[#1A0F08] transition-colors duration-300">
-            <ScrollProgress />
-            <CursorGlow />
-
-            {/* Sticky Navigation Header */}
-            <Header />
-
-            {/* Main Content Sections */}
-            <main>
-                {/* 1. Hero Section */}
-                <Hero />
-
-                {/* Infinite tech-stack strip */}
-                <TechMarquee />
-
-                {/* 2. About Me */}
-                <About />
-
-                {/* 3. Education - Vertical Timeline */}
-                <EducationTimeline />
-
-                {/* 4. Internship - Vertical Timeline */}
-                <InternshipTimeline />
-
-                {/* 5. Projects - Most Important Showcase */}
-                <Projects />
-
-                {/* 6. Skills - Visual Tech Stack */}
-                <Skills />
-
-                {/* 7. Core CS Fundamentals */}
-                <CoreSubjects />
-
-                {/* 8. Coding & Professional Profiles */}
-                <CodingProfiles />
-
-                {/* 9. Contact Section */}
-                <Contact />
-            </main>
-
-            {/* Footer */}
-            <Footer />
-
-            {/* Smooth Scroll to Top Widget */}
-            <ScrollToTop />
-        </div>
-        </MotionConfig>
-    );
+function Home() {
+  return <>
+    <Hero />
+    <Projects />
+    <InternshipTimeline />
+    <Skills />
+    {articles.length > 0 && <section className="section wrap" id="journal" tabIndex={-1}>
+      <h2>Engineering Journal</h2>
+      {articles.map(article => <div className="row" key={article.url}>
+        <span>{article.date}</span><ExternalLink href={article.url}>{article.title}</ExternalLink>
+      </div>)}
+    </section>}
+    <About />
+    <EducationTimeline />
+    <Contact />
+  </>
 }
 
-export default App;
+function Page() {
+  const location = useLocation()
+  useLayoutEffect(() => {
+    const id = location.hash.slice(1)
+    const anchor = document.getElementById(id === 'internship' ? 'experience' : id)
+    if (anchor) {
+      anchor.scrollIntoView()
+      anchor.focus({ preventScroll: true })
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' })
+      document.querySelector('main').focus({ preventScroll: true })
+    }
+  }, [location])
+
+  useLayoutEffect(() => {
+    const title = document.querySelector('h1')?.textContent
+    document.title = location.pathname === '/' ? 'Samarth Joshi | Software Engineer' : title + ' | Samarth Joshi'
+    if (!window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        entry.target.classList.add('enter')
+        observer.unobserve(entry.target)
+      }
+    })
+    document.querySelectorAll('.project, .row, .split, .section-heading').forEach(element => observer.observe(element))
+    return () => observer.disconnect()
+  }, [location.pathname])
+
+  return <>
+    <a href="#main" className="skip">Skip to content</a>
+    <Header />
+    <main id="main" tabIndex={-1}>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/projects/:slug" element={<CaseStudy />} />
+        <Route path="*" element={<div className="wrap section"><h1>Page not found</h1><Link to="/">Return home</Link></div>} />
+      </Routes>
+    </main>
+    <Footer />
+  </>
+}
+
+export default function App() {
+  return <BrowserRouter><Page /></BrowserRouter>
+}
